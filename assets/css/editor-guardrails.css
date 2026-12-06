@@ -1,0 +1,86 @@
+/* EditGate – Editor-Only Visual Guardrails (Never enqueued on public frontend) */
+
+/* 1. Hide Advanced & Style Tabs */
+body.eg-hide-advanced .elementor-tab-control-advanced,
+body.eg-hide-advanced [data-tab="advanced"] {
+	display: none !important;
+}
+
+body.eg-hide-style .elementor-tab-control-style,
+body.eg-hide-style [data-tab="style"] {
+	display: none !important;
+}
+
+/* 1b. Elementor V4 atomic editing panel (ARIA tabs: General / Style / Interactions) */
+body.eg-hide-style #elementor-panel [role="tab"][aria-controls$="-style"],
+body.eg-hide-style #elementor-panel [role="tab"][id$="-style"],
+body.eg-hide-advanced #elementor-panel [role="tab"][aria-controls$="-interactions"],
+body.eg-hide-advanced #elementor-panel [role="tab"][id$="-interactions"] {
+	display: none !important;
+}
+
+/* 2. Hide Site Settings & Pro/AI Upsells */
+body.eg-hide-site-settings .elementor-panel-menu-item-site-settings,
+body.eg-hide-site-settings [aria-label="Site Settings"],
+body.eg-hide-site-settings button[value="site-settings"] {
+	display: none !important;
+}
+
+/* 2b. Lock page layout: Page Settings template picker, its help text, and Hide Title */
+body.eg-lock-page-layout .elementor-control-template.elementor-control-type-select,
+body.eg-lock-page-layout [class*="elementor-control-template_"][class*="_description"],
+body.eg-lock-page-layout .elementor-control-hide_title.elementor-control-type-switcher {
+	display: none !important;
+}
+
+body.eg-hide-pro-upsells .elementor-panel-nerd-box,
+body.eg-hide-pro-upsells .e-ai-button,
+body.eg-hide-pro-upsells .elementor-element--promotion,
+body.eg-hide-pro-upsells #elementor-panel-get-pro-elements,
+/* Elementor 3.30+ / 4.x: sticky "Access Pro" bar, "Upgrade" category headers, Navigator footer promo. */
+body.eg-hide-pro-upsells #elementor-panel-get-pro-elements-sticky,
+body.eg-hide-pro-upsells .elementor-panel-heading-promotion,
+body.eg-hide-pro-upsells #elementor-navigator__footer__promotion,
+body.eg-hide-pro-upsells .e-link-promotion,
+body.eg-hide-pro-upsells .elementor-panel-category:has(.elementor-panel-heading-promotion) {
+	display: none !important;
+}
+
+
+/* 6. Padlock Badges & Locked Element Feedback */
+.eg-nav-padlock {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 6px;
+	font-size: 11px;
+	color: #d97706;
+	opacity: 0.9;
+}
+
+.eg-nav-padlock--zone {
+	color: #059669;
+}
+
+.eg-toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 999999;
+	max-width: 360px;
+	background: #111827;
+	color: #f9fafb;
+	border-left: 4px solid #f59e0b;
+	border-radius: 6px;
+	padding: 12px 16px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.eg-toast__title {
+	font-weight: 600;
+	margin-bottom: 4px;
+	color: #fbbf24;
+}
+
